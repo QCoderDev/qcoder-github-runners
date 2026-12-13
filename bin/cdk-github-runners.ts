@@ -37,6 +37,7 @@ const IMAGE_CMDS = [
 	"apt purge -y unattended-upgrades",
 	"apt update",
 	"apt install -y build-essential libatomic1 pkg-config zstd",
+	"PATH=/home/runner/externals/node24/bin:$PATH npx --yes playwright-core@latest install-deps",
 	"apt upgrade -y",
 	"apt autoremove -y",
 	"apt clean -y",
@@ -64,12 +65,7 @@ const armImageBuilder = Ec2RunnerProvider.imageBuilder(
 	},
 );
 armImageBuilder.addComponent(
-	RunnerImageComponent.custom({
-		commands: [
-			...IMAGE_CMDS,
-			"PATH=/home/runner/externals/node24/bin:$PATH npx --yes playwright-core@latest install-deps",
-		],
-	}),
+	RunnerImageComponent.custom({ commands: IMAGE_CMDS }),
 );
 
 const x86ImageBuilder = Ec2RunnerProvider.imageBuilder(
