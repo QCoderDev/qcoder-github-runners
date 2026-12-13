@@ -64,7 +64,12 @@ const armImageBuilder = Ec2RunnerProvider.imageBuilder(
 	},
 );
 armImageBuilder.addComponent(
-	RunnerImageComponent.custom({ commands: IMAGE_CMDS }),
+	RunnerImageComponent.custom({
+		commands: [
+			...IMAGE_CMDS,
+			"PATH=/home/runner/externals/node24/bin:$PATH npx --yes playwright-core@latest install-deps",
+		],
+	}),
 );
 
 const x86ImageBuilder = Ec2RunnerProvider.imageBuilder(
