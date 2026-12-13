@@ -64,17 +64,7 @@ const armImageBuilder = Ec2RunnerProvider.imageBuilder(
 	},
 );
 armImageBuilder.addComponent(
-	RunnerImageComponent.custom({
-		commands: [
-			...IMAGE_CMDS,
-			'cd "$(mktemp -d)"',
-			"curl --retry 3 -fsSLo playwright.tgz https://registry.npmjs.org/playwright-core/-/playwright-core-1.66.0.tgz",
-			"echo '48c71e982a7bfa578df2dd534f26aab915d19e85ea7aa931ea550da25ef30890  playwright.tgz' | sha256sum -c -",
-			"tar -xzf playwright.tgz",
-			"/home/runner/externals/node24/bin/node package/cli.js install-deps",
-			"rm -rf package playwright.tgz",
-		],
-	}),
+	RunnerImageComponent.custom({ commands: IMAGE_CMDS }),
 );
 
 const x86ImageBuilder = Ec2RunnerProvider.imageBuilder(
